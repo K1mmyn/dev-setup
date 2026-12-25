@@ -63,6 +63,29 @@ tmux	Other	Option-Space  R	Reload the tmux settings
 tmux	Other	Option-Space  :	Type a tmux command
 tmux	Other	Option-Space  ?	List every shortcut
 tmux	Other	Option-Space  /	Open this sheet in a pop-up
+AeroSpace	Move around	Option h j k l	Focus left, down, up, right
+AeroSpace	Move around	Option Shift h j k l	Move the window that way
+AeroSpace	Move around	Option b	Previous monitor
+AeroSpace	Move around	Option n	Next monitor
+AeroSpace	Workspaces	Option 1 to 4	Go to workspace 1 to 4
+AeroSpace	Workspaces	Option letter	Go to A, D, E, F, Q, S, W, X or Z
+AeroSpace	Workspaces	Option Shift same	Send the window there
+AeroSpace	Workspaces	Option Tab	Back to the last workspace
+AeroSpace	Workspaces	Option Shift Tab	Move the workspace to the next monitor
+AeroSpace	Size and layout	Option -	Smaller
+AeroSpace	Size and layout	Option =	Bigger
+AeroSpace	Size and layout	Option ;	Tiles. Again: switch direction
+AeroSpace	Size and layout	Option '	Accordion. Again: switch direction
+AeroSpace	Open and close	Option m	Finder
+AeroSpace	Open and close	Option ,	New Ghostty terminal
+AeroSpace	Open and close	Option .	New Helium browser window
+AeroSpace	Open and close	Option /	Close window, and quit the app if it was the last one
+AeroSpace	Open and close	Option Shift c	Copy a screenshot of an area
+AeroSpace	Service mode	Option Shift ;  r	Reset the layout
+AeroSpace	Service mode	Option Shift ;  f	Float the window, or tile it again
+AeroSpace	Service mode	Option Shift ;  Option Shift h j k l	Join with the window on that side
+AeroSpace	Service mode	Option Shift ;  Backspace	Close all other windows in the workspace
+AeroSpace	Service mode	Option Shift ;  Esc	Reload the settings and leave
 Ghostty	Windows and tabs	Cmd n	New window
 Ghostty	Windows and tabs	Cmd t	New tab
 Ghostty	Windows and tabs	Cmd 1 to 8	Go to that tab
