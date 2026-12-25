@@ -1,5 +1,5 @@
 ---
-description: Lead a team of Claude and Codex agents in tmux panes, one task at a time, or all at once with --async
+description: Lead a team of Claude and Codex agents in tmux panes, all at the same time, or one after the other with --async
 argument-hint: '[--async] <number of tasks> [<instruction 1>] "<name 1>" [[<instruction 2>] "<name 2>" ...]'
 allowed-tools: Bash(~/.local/bin/k-work.sh:*), Bash(~/.local/bin/k-git.sh:*)
 ---
@@ -12,7 +12,7 @@ $ARGUMENTS
 
 ## Read the input
 
-1. `--async` before or right after the number turns on async mode. Without it, use turns mode.
+1. `--async` before or right after the number means **waiting mode**: agent 1 works first, agent 2 waits until agent 1 is finished and checked, and so on. Without it, use **parallel mode**: everyone works at the same time. The user chose these meanings, so do not swap them, whatever `async` means elsewhere. With only one task there is nobody to wait for, so use waiting mode, which needs no copy of the project.
 2. The next word is the number of tasks. Split the rest into panes, in order. Text in double quotes is a pane name. Unquoted text before a name is that pane's instruction. A name with no text before it is an empty pane. Unquoted text at the end with no name after it is an instruction without a name; call it `agent-<number>`. A name ending in `@codex` asks for Codex; leave that ending out of the name. The input may be on one line or several.
 3. Count the panes. If the input has no number, or the number differs from your count, start nothing. Say what you counted, show the format `/k-work [--async] <number of tasks> <instruction 1> "<name 1>" <instruction 2> "<name 2>"`, and stop.
 4. Give each teammate an agent name: the pane name in lowercase, with every run of other characters than letters and digits turned into one hyphen. If two are the same, add the pane number.
@@ -41,7 +41,7 @@ Read `~/.claude/k-stack/rules.md` first and follow it. Before you start the run,
    TASKS_END
    ```
 
-   Leave out empty panes. Then, in async mode only, run `~/.local/bin/k-git.sh add <copy> ...` with one copy per agent that can start now, called `<agent name>-<HHMMSS>` with the current time. It prints each copy's folder. Make the copy for a waiting agent only when its turn comes.
+   Leave out empty panes. Then, in parallel mode only, run `~/.local/bin/k-git.sh add <copy> ...` with one copy per agent that can start now, called `<agent name>-<HHMMSS>` with the current time. It prints each copy's folder. Make the copy for a waiting agent only when its turn comes.
 2. Start all the Claude teammates in one message, one Agent tool call per instruction, with `name` set to the agent name, `model` set to `opus` and `effort` set to `medium`. Skip empty panes and Codex tasks. Fill in this `prompt`, and copy the instruction word for word:
 
    > You are <agent name>, teammate <number>. The team lead checks your work and brings it into the project.
@@ -61,12 +61,12 @@ Read `~/.claude/k-stack/rules.md` first and follow it. Before you start the run,
    If the instruction starts with `/`, leave out the sentence about `pstack:poteto-mode`, keep the one about `rules.md`, and tell the teammate to run that slash command with the Skill tool when it starts.
 
    The start line is one of these:
-   - Can start now, turns mode: `Start now. You are the only one working. Nobody has changed anything yet. Your files: <list>. Off limits: <each other agent's name and files>.`
-   - Can start now, async mode: `Start now. Work only inside <copy folder>, your own copy of the project. Use full paths in that folder for every file and command, and never edit the main project folder. It has no ignored files such as installed packages, so install what you need there. Your files: <list>. Off limits: <each other teammate's name and files>.`
+   - Can start now, waiting mode: `Start now. You are the only one working. Nobody has changed anything yet. Your files: <list>. Off limits: <each other agent's name and files>.`
+   - Can start now, parallel mode: `Start now. Work only inside <copy folder>, your own copy of the project. Use full paths in that folder for every file and command, and never edit the main project folder. It has no ignored files such as installed packages, so install what you need there. Your files: <list>. Off limits: <each other teammate's name and files>.`
    - Has to wait: `Do not start yet. Reply "ready" and do nothing else until the lead sends you a handoff.`
 
-   In turns mode only the agent with the first task can start now. Before you start it, run `~/.local/bin/k-git.sh snapshot` and keep the id. If this is not a git project, async mode is not possible, so say so and stop. In turns mode, carry on and use the agents' own file lists, and tell the user that the review commands will not work.
-3. Open Codex for each of its tasks with `~/.local/bin/k-work.sh codex-open <task number> <folder>`. The folder is the project in turns mode and its copy in async mode. It prints a pane id, uses GPT-6.1-Sol at medium effort, and waits for its task.
+   In waiting mode only the agent with the first task can start now. In parallel mode everyone starts now, except a task that shares files with an earlier one or needs its result. In waiting mode, run `~/.local/bin/k-git.sh snapshot` before you start the first agent and keep the id. If this is not a git project, parallel mode is not possible, so say so, suggest `--async`, and stop. In waiting mode, carry on and use the agents' own file lists, and tell the user that the review commands will not work.
+3. Open Codex for each of its tasks with `~/.local/bin/k-work.sh codex-open <task number> <folder>`. The folder is the project in waiting mode and its copy in parallel mode. It prints a pane id, uses GPT-6.1-Sol at medium effort, and waits for its task.
 4. When everyone has started, run the grid script once with the number and every pane, in order. Put `-a <agent name>` before the name of a Claude teammate, using the name the Agent tool returned, and `-p <pane id>` before the name of a Codex pane:
 
    `~/.local/bin/k-work.sh grid 3 -a <agent 1> '<name 1>' '<name of an empty pane>' -p <pane id> '<name 3>'`
@@ -96,7 +96,7 @@ Codex does not report by itself, so you keep track of it.
    - Anything else: Codex or its pane was closed. Tell the user.
 3. If the task turns out to need a file that belongs to another task, it is no longer independent. Stop it there, and settle the order yourself.
 
-## Turns mode: one task at a time
+## Waiting mode (`--async`): one task at a time
 
 When the working agent reports:
 
@@ -108,7 +108,7 @@ When the working agent reports:
 
 If a teammate is stuck and needs the user, ask the user. Do not start the next task until they answer.
 
-## Async mode: everyone at once
+## Parallel mode (no `--async`): everyone at once
 
 Bring in finished work one teammate at a time, in the order they finish. For each:
 
@@ -118,7 +118,7 @@ Bring in finished work one teammate at a time, in the order they finish. For eac
    - If it notes changes outside of pulls, find out whether the user or a teammate made them before you go on.
 3. Run the tests that cover it in the project. If they fail, have the teammate fix it in their copy, then pull again. Do not pull anyone else's work until this passes.
 4. Tell the user in a line or two what came in, and tell the teammates still working which files changed.
-5. If someone was waiting for this one, make their copy now and send the handoff: the async start line with their files and folder, plus what the finished tasks did.
+5. If someone was waiting for this one, make their copy now and send the handoff: the parallel mode start line with their files and folder, plus what the finished tasks did.
 
 When everything is in, run `~/.local/bin/k-git.sh remove <copy> ...`, unless an agent may still have to fix something in its copy. It refuses to delete work that was not pulled; if so, tell the user and leave it.
 

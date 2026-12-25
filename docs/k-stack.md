@@ -74,7 +74,7 @@ Useful on their own:
 
 | Command | What it does |
 |---|---|
-| `/k-work 2 <task> "name 1" <task> "name 2"` | Starts tasks without an audit. Add `--async` to run them at the same time. |
+| `/k-work 2 <task> "name 1" <task> "name 2"` | Starts tasks without an audit, all at the same time. Add `--async` to run them one after the other: agent 2 waits until agent 1 is finished and checked. |
 | `/k-review all` | Reviews everything uncommitted, including changes the agents did not make. |
 | `/k-show` | Shows one change as a before and after page. |
 

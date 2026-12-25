@@ -1,8 +1,8 @@
 Agents	Find the problem	/k-audit <issue>	Explain the issue, why it happens, and count the things to fix. Changes nothing
 Agents	Find the problem	/k-audit 1234	The same, from a DevOps work item number
 Agents	Start work	/k-work-start <note>	Go ahead with the plan from the last audit. A note, such as skip 2, is optional
-Agents	Start work	/k-work 2 fix the login bug "login" add a logo "logo"	Two tasks, one at a time. The number comes first, then each task and its pane name.
-Agents	Start work	/k-work --async 2 …	All tasks at the same time, each in its own copy of the project.
+Agents	Start work	/k-work 2 fix the login bug "login" add a logo "logo"	Two tasks at the same time, each in its own copy of the project. The number comes first, then each task and its pane name.
+Agents	Start work	/k-work --async 2 …	One after the other: agent 2 waits until agent 1 is finished and checked.
 Agents	Start work	"login@codex"	Ask for Codex on that task. It only gets it if the task is fully independent.
 Agents	Start work	"spare"	A name with no task before it opens an empty pane.
 Agents	Review and commit	/k-review 12	Explain one task, by its number. Shows it by section, with before and after pictures. Master pane only.
