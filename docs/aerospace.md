@@ -14,7 +14,7 @@ brew install --cask nikitabobko/tap/aerospace
 
 AeroSpace is not notarized by Apple. The Homebrew installer removes the download mark, so macOS does not warn you. See [its README](https://github.com/nikitabobko/AeroSpace#installation).
 
-The key for a new browser window opens Helium. Install it, or change the app name on the `alt-period` line of the config.
+Helium is optional. Only one key uses it, Option + `.`, for a new browser window. Without Helium that key does nothing. To use another browser, change the app name on the `alt-period` line of your copy. `check.sh` then says that the file differs, which is fine.
 
 ```bash
 brew install --cask helium-browser

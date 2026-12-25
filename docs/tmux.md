@@ -54,7 +54,7 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 Install TPM, the tmux plugin manager.
 
 ```bash
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
 
 Install the plugins listed in `~/.tmux.conf`. You do not need to open tmux.
@@ -192,7 +192,7 @@ touch ~/tmux_no_auto_restore
 
 ## Check it
 
-Run these inside tmux.
+Run these inside tmux. From a script or an agent, start a separate server with `tmux -L check new-session -d`, write `tmux -L check` instead of `tmux` below, and end with `tmux -L check kill-server`.
 
 ```bash
 tmux show -g prefix

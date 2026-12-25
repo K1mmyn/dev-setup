@@ -16,4 +16,4 @@ There is no Skill tool. Read the skill's file and follow it:
 - in-your-own-words: your own `in-your-own-words` skill from pstack
 - grilling: `~/.agents/skills/grilling/SKILL.md`, or `~/.codex/skills/grilling/SKILL.md` if that is missing
 - codebase-memory: `~/.agents/skills/codebase-memory/SKILL.md`, or `~/.codex/skills/codebase-memory/SKILL.md` if that is missing
-- ponytail: `~/.claude/plugins/marketplaces/ponytail/skills/ponytail/SKILL.md`
+- ponytail: your own `ponytail` skill if you have it, or `~/.claude/plugins/marketplaces/ponytail/skills/ponytail/SKILL.md`

@@ -1,6 +1,6 @@
 # k-stack
 
-k-stack is a set of `/k-*` commands for Claude Code. They take one issue from "something is wrong" to an open pull request, with several agents working in tmux panes. The same commands work in Codex as `$k-*`.
+k-stack is a set of `/k-*` commands for Claude Code. They take one issue from "something is wrong" to an open pull request, with several agents working in tmux panes. The same commands work in [Codex](codex.md) as `$k-*`.
 
 ## The rules every command follows
 
@@ -16,19 +16,40 @@ The agents that `/k-work` starts get the same rules. They send open questions to
 ## Before you start
 
 - Finish [tmux](tmux.md) and [Claude skills](claude-skills.md) first.
-- `git`, `python3` and `jq`.
+- `git`, `python3` and `jq`. Homebrew's own install brings the first two.
+
+```bash
+brew install jq
+```
+
 - Google Chrome in `/Applications`. `/k-show` uses it to save pictures for pull requests.
+
+```bash
+[ -d "/Applications/Google Chrome.app" ] || brew install --cask google-chrome
+```
+
 - Azure CLI, only for `/k-pr`, which works with Azure DevOps and not with GitHub:
 
 ```bash
-brew install azure-cli && az login
+brew install azure-cli
 ```
 
-- Codex, only if you want `/k-work` to give it tasks. The model is set at the top of `k-work.sh`.
+```bash
+az login
+```
+
+- [Codex](codex.md), only if you want to use the commands there, or want `/k-work` to give it tasks.
 
 ## Install
 
-Run these from the root of this repo. They replace files with the same names, so make a copy first if you already have `k-*` commands.
+Run these from the root of this repo. They replace files with the same names. Back up what you have first. This does nothing on a clean Mac.
+
+```bash
+b=~/k-stack-backup-$(date +%Y%m%d-%H%M%S)
+for d in ~/.local/bin ~/.claude/commands ~/.claude/k-stack ~/.codex/skills; do
+  if [ -d "$d" ]; then find "$d" -maxdepth 1 \( -name 'k-*' -o -name rules.md \) ! -path "$d" | while IFS= read -r f; do mkdir -p "$b$d" && cp -R "$f" "$b$d/"; done; fi
+done
+```
 
 Scripts:
 
@@ -51,7 +72,10 @@ mkdir -p ~/.codex/skills && cp -R config/k-stack/codex/skills/* ~/.codex/skills/
 `/k-work` needs Claude's agent teams. This turns them on and keeps your other settings:
 
 ```bash
-[ -s ~/.claude/settings.json ] || echo '{}' > ~/.claude/settings.json; cp ~/.claude/settings.json ~/.claude/settings.json.bak && jq '.env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1" | .teammateMode = "auto"' ~/.claude/settings.json.bak > ~/.claude/settings.json
+s=~/.claude/settings.json
+[ -s $s ] || echo '{}' > $s
+cp $s $s.backup-$(date +%Y%m%d-%H%M%S)
+jq '.env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1" | .teammateMode = "auto"' $s > $s.new && mv $s.new $s
 ```
 
 Then start `claude` again, inside tmux.
@@ -88,6 +112,12 @@ The scripts are found and run:
 
 ```bash
 cd "$(git rev-parse --show-toplevel)" && ~/.local/bin/k-git.sh copies && ~/.local/bin/k-show.py --help
+```
+
+Everything is in place:
+
+```bash
+./check.sh k-stack
 ```
 
 Then open `claude` inside tmux in any project and run `/k-audit` with a small issue. The reply should start by saying the issue in its own words.

@@ -37,20 +37,20 @@ Install these only if you use the key.
 If you already have a config, move it away first:
 
 ```bash
-mv ~/.config/nvim ~/.config/nvim.backup-$(date +%Y%m%d-%H%M%S)
+if [ -e ~/.config/nvim ]; then mv ~/.config/nvim ~/.config/nvim.backup-$(date +%Y%m%d-%H%M%S); fi
 ```
 
-If you used other plugins before, move their data away too, so they do not load with this config:
+If you used a different config before, move its plugins away too, so they do not load with this one:
 
 ```bash
-mv ~/.local/share/nvim ~/.local/share/nvim.backup-$(date +%Y%m%d-%H%M%S)
+if [ -e ~/.local/share/nvim ]; then mv ~/.local/share/nvim ~/.local/share/nvim.backup-$(date +%Y%m%d-%H%M%S); fi
 ```
 
-Copy this one in. `~/.config/nvim` must not exist yet.
+Copy this one in. It does nothing if `~/.config/nvim` still exists, so move that away first.
 
 ```bash
 mkdir -p ~/.config
-cp -R config/nvim ~/.config/nvim
+[ -e ~/.config/nvim ] || cp -R config/nvim ~/.config/nvim
 ```
 
 ## First start
