@@ -1,0 +1,106 @@
+Agents	Find the problem	/k-audit <issue>	Explain the issue, why it happens, and count the things to fix. Changes nothing
+Agents	Find the problem	/k-audit 1234	The same, from a DevOps work item number
+Agents	Start work	/k-work-start <note>	Go ahead with the plan from the last audit. A note, such as skip 2, is optional
+Agents	Start work	/k-work 2 fix the login bug "login" add a logo "logo"	Two tasks, one at a time. The number comes first, then each task and its pane name.
+Agents	Start work	/k-work --async 2 …	All tasks at the same time, each in its own copy of the project.
+Agents	Start work	"login@codex"	Ask for Codex on that task. It only gets it if the task is fully independent.
+Agents	Start work	"spare"	A name with no task before it opens an empty pane.
+Agents	Review and commit	/k-review-1 to /k-review-9	Explain one task by section, with before and after pictures. Master pane only.
+Agents	Review and commit	/k-review 10	The same for task 10 and up.
+Agents	Review and commit	/k-review	Everything not committed yet, including files the agents did not make.
+Agents	Review and commit	/k-next	Stage the next section and explain each file. Running it again commits that section and goes on to the next.
+Agents	Review and commit	/k-show	Before and after page with red boxes. Add a file or feature to pick what it shows.
+Agents	Finish	/k-pr	Commit anything still staged, merge the latest develop, push, and open a DevOps pull request into the newest RELEASE branch. Asks first if develop would add other work to the release.
+Agents	Finish	/k-pr draft	The same, as a draft.
+Agents	Finish	/k-pr develop	Into develop, or any branch you name.
+Agents	Finish	/k-pr include develop's commits	Skip the question about develop.
+Agents	Finish	/k-work-complete	Close the agent panes and keep the master. Asks first if work would be lost.
+tmux	Panes	Option-Space  v	New pane on the right
+tmux	Panes	Option-Space  s	New pane below
+tmux	Panes	Option-Space  h j k l	Go left, down, up, right
+tmux	Panes	Option-Space  ;	Back to the last pane
+tmux	Panes	Option-Space  z	Zoom one pane, and back
+tmux	Panes	Option-Space  c	Close pane (asks first)
+tmux	Panes	Option-Space  N	Name the pane
+tmux	Panes	Option-Space  q	Show pane numbers
+tmux	Panes	Option-Space  *	Type in all panes at once, and stop
+tmux	Arrange panes	Option-Space  [	All side by side
+tmux	Arrange panes	Option-Space  ]	All stacked
+tmux	Arrange panes	Option-Space  X then number	Swap with that pane
+tmux	Arrange panes	Option-Space  x	Swap with the next pane
+tmux	Arrange panes	Option-Space  m	Mark a pane, to swap or join it
+tmux	Arrange panes	Option-Space  \	Put the marked pane to the right of this one
+tmux	Arrange panes	Option-Space  -	Put the marked pane below this one
+tmux	Arrange panes	Option-Space  !	Move the pane to its own window
+tmux	Hide a pane	Option-Space  b	Hide this pane
+tmux	Hide a pane	Option-Space  B	Bring it back
+tmux	Resize	Option-Space  , or .	Move the edge left or right
+tmux	Resize	Option-Space  =	Move the edge up
+tmux	Resize	Option-Space  Option arrows	Small steps, any direction
+tmux	Windows	Option-Space  Ctrl-c	New window
+tmux	Windows	Option-Space  H or L	Previous or next window
+tmux	Windows	Option-Space  1 to 9	Go to that window
+tmux	Windows	Option-Space  Ctrl-a	Back to the last window
+tmux	Windows	Option-Space  r	Rename (use quotes if it has spaces)
+tmux	Windows	Option-Space  "	List all windows
+tmux	Windows	Option-Space  &	Close window (asks first)
+tmux	Sessions and floating terminal	Option-Space  p	Floating terminal, open and close
+tmux	Sessions and floating terminal	Option-Space  o	Find or start a session
+tmux	Sessions and floating terminal	Option-Space  S	List sessions
+tmux	Sessions and floating terminal	Option-Space  $	Rename the session
+tmux	Sessions and floating terminal	Option-Space  d	Leave, with everything still running
+tmux	Sessions and floating terminal	Option-Space  Ctrl-s	Save the layout now
+tmux	Sessions and floating terminal	Option-Space  Ctrl-r	Restore the saved layout
+tmux	Copy and find	Option-Space  PageUp	Scroll back (or use the mouse)
+tmux	Copy and find	v	While scrolled back: start selecting
+tmux	Copy and find	y	While scrolled back: copy
+tmux	Copy and find	q	While scrolled back: leave
+tmux	Copy and find	Option-Space  Space	Copy a path or word by its letter
+tmux	Copy and find	Option-Space  u	Open a link from the screen
+tmux	Copy and find	Option-Space  f	Find text in windows
+tmux	Other	Option-Space  K	Clear the screen
+tmux	Other	Option-Space  R	Reload the tmux settings
+tmux	Other	Option-Space  :	Type a tmux command
+tmux	Other	Option-Space  ?	List every shortcut
+tmux	Other	Option-Space  /	Open this sheet in a pop-up
+Ghostty	Windows and tabs	Cmd n	New window
+Ghostty	Windows and tabs	Cmd t	New tab
+Ghostty	Windows and tabs	Cmd 1 to 8	Go to that tab
+Ghostty	Windows and tabs	Cmd 9	Go to the last tab
+Ghostty	Windows and tabs	Ctrl Tab	Next tab
+Ghostty	Windows and tabs	Ctrl Shift Tab	Previous tab
+Ghostty	Windows and tabs	Cmd w	Close this split, tab or window
+Ghostty	Windows and tabs	Cmd Shift w	Close the window
+Ghostty	Windows and tabs	Cmd Enter	Full screen, and back
+Ghostty	Splits	Cmd d	Split to the right
+Ghostty	Splits	Cmd Shift d	Split below
+Ghostty	Splits	Cmd [ or ]	Previous or next split
+Ghostty	Splits	Cmd Option arrows	Go to the split that way
+Ghostty	Splits	Cmd Ctrl arrows	Resize the split
+Ghostty	Splits	Cmd Ctrl =	Make all splits equal
+Ghostty	Splits	Cmd Shift Enter	Zoom one split, and back
+Ghostty	Text	Cmd c	Copy
+Ghostty	Text	Cmd v	Paste
+Ghostty	Text	Cmd a	Select all
+Ghostty	Text	Cmd +	Bigger text
+Ghostty	Text	Cmd -	Smaller text
+Ghostty	Text	Cmd 0	Normal text size
+Ghostty	Edit the line you are typing	Cmd left	Go to the start
+Ghostty	Edit the line you are typing	Cmd right	Go to the end
+Ghostty	Edit the line you are typing	Option left	Back one word
+Ghostty	Edit the line you are typing	Option right	Forward one word
+Ghostty	Edit the line you are typing	Cmd Backspace	Delete back to the start
+Ghostty	Scroll and search	Cmd f	Search
+Ghostty	Scroll and search	Cmd g	Next match
+Ghostty	Scroll and search	Cmd Shift g	Previous match
+Ghostty	Scroll and search	Cmd up	Jump to the previous command
+Ghostty	Scroll and search	Cmd down	Jump to the next command
+Ghostty	Scroll and search	Cmd Home	Top
+Ghostty	Scroll and search	Cmd End	Bottom
+Ghostty	Scroll and search	Cmd k	Clear the screen
+Ghostty	App	Cmd Shift p	Find any Ghostty command
+Ghostty	App	Cmd ,	Open the settings
+Ghostty	App	Cmd Shift ,	Reload the settings
+Ghostty	App	Cmd z	Undo closing a tab or window
+Ghostty	App	Cmd q	Quit
+tmux	Other	cheat	Type this in any terminal to open this sheet
