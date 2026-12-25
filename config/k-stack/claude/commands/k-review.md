@@ -1,6 +1,6 @@
 ---
-description: Explain finished work section by section (frontend, backend, database) with before and after pictures
-argument-hint: '[task number, or nothing for all uncommitted changes]'
+description: The big picture of what was done for every issue, or with a number, one issue in detail with before and after pictures
+argument-hint: '[nothing for every issue, a task number such as 12 for one in detail, or "all" for all uncommitted changes]'
 allowed-tools: Bash(~/.local/bin/k-git.sh:*), Bash(~/.local/bin/k-show.py:*), Bash(git diff:*), Bash(git show:*), Bash(git log:*), Bash(git status:*)
 ---
 
@@ -8,7 +8,30 @@ Read `~/.claude/k-stack/rules.md` first and follow it. Walk the user through fin
 
 Task: $ARGUMENTS
 
-If that is empty, review everything uncommitted and use `all` where a task number goes below. A task review works only in the master pane. If the script says this is another pane, tell the user which pane to use and stop.
+- Nothing: give the big picture, below.
+- A number: review that task in detail, below. Any task number works, however many tasks the run had.
+- `all`: review everything uncommitted in detail, and use `all` where a task number goes below.
+
+## The big picture
+
+Run `~/.local/bin/k-git.sh review`. It lists every task of the run with its files, and the uncommitted files that belong to no task. If it says there is no run here, do the detailed review with `all` instead.
+
+Read `~/.local/bin/k-git.sh diff task:<number>` for each finished task, enough to say correctly what it did. Save no sections and make no pictures. Reply in plain words, without code:
+
+- Two or three sentences on the whole: what was wrong, and what is different now.
+- Every issue, in order, with none left out:
+
+  | # | Issue | What was wrong | What was done | State |
+  |---|---|---|---|---|
+
+  One short sentence in each cell. The state is done, still being worked on, or needs a look, with the reason.
+- Real problems, anything not tested, and how the issues affect each other, if there is something to say.
+- Files that belong to no task, in one line. `/k-review all` includes them.
+- End with: run `/k-review <number>` to see one issue in detail, and name the one to start with. `/k-next` works after that.
+
+## One in detail
+
+A task review works only in the master pane. If the script says this is another pane, tell the user which pane to use and stop.
 
 1. **Get the changes.** Run `~/.local/bin/k-git.sh review <number>` for the task and its files, and `~/.local/bin/k-git.sh diff task:<number>` for the changes (`diff all` for everything). Read enough of the code around them to explain them correctly. If nothing is recorded for the task, say whether it is still being worked on, and stop.
 2. **Split them into sections** by the part of the system they belong to, such as Database, Backend, Frontend or Setup. Use only the ones that apply, and split a big one by feature. Put them in the order that is easiest to follow, usually database first. A file that fits two sections goes where it mostly belongs; mention it. Save the sections, with every changed file on one line:

@@ -11,7 +11,8 @@
 #   refresh <copy>        bring the project's changes into a copy, with conflict markers if needed
 #   remove <copy>...      delete copies whose changes have all been pulled
 #   copies                list copies, and whether they hold changes that were not pulled
-#   review <n|all>        list what there is to review; a task only from the master pane
+#   review [<n|all>]      list what there is to review; a task only from the master pane. Without <n>:
+#                         every task of the run, and uncommitted files that belong to none
 #   plan <n|all> < list   set the review sections: one "section<TAB>file" line per changed file. Files in
 #                         the section "Not committed" are never staged; test files must be in it
 #   tests < files         print the test files in a list of files
@@ -213,7 +214,20 @@ case "$cmd" in
     ;;
 
   review)
-    [ $# -eq 1 ] || die "usage: review <n|all>"
+    [ $# -le 1 ] || die "usage: review [<n|all>]"
+    if [ $# -eq 0 ]; then
+      [ -s "$STATE/tasks" ] || die "no /k-work run here; use review all"
+      : > "$TMP/owned"
+      while IFS=$'\t' read -r n name who text; do
+        echo "Task $n: $name ($who): $text"
+        if [ -z "$(parts "$n")" ]; then echo "  nothing recorded yet"; continue; fi
+        show_changes "task:$n" --name-status | sort -uk2 | sed 's/^/  /'
+        show_changes "task:$n" --name-only >> "$TMP/owned"
+      done < "$STATE/tasks"
+      show_changes all --name-only | sort -u | comm -23 - <(sort -u "$TMP/owned") > "$TMP/loose"
+      [ ! -s "$TMP/loose" ] || { echo "Not part of any task:"; sed 's/^/  /' "$TMP/loose"; }
+      exit 0
+    fi
     if [ "$1" = all ]; then show_changes all --name-status; else number "$1"; need_master; [ ! -f "$STATE/tasks" ] || awk -F'\t' -v n="$1" '$1 == n { print "Task " n ": " $2 " (" $3 "): " $4 }' "$STATE/tasks"; show_changes "task:$1" --name-status | sort -uk2; fi
     ;;
 
@@ -284,5 +298,5 @@ case "$cmd" in
     git commit -q -F "$TMP/message" >&2
     git log -1 --format='committed %h on '"$branch"': %s'
     ;;
-  *) sed -n '2,23s/^# \{0,1\}//p' "$0" >&2; exit 1 ;;
+  *) sed -n '2,24s/^# \{0,1\}//p' "$0" >&2; exit 1 ;;
 esac

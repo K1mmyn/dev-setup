@@ -7,7 +7,7 @@ k-stack is a set of `/k-*` commands for Claude Code. They take one issue from "s
 They are in one file, [rules.md](../config/k-stack/claude/k-stack/rules.md), so change them there and nowhere else.
 
 1. **in-your-own-words**: say what you want and what is about to be made, before creating anything. This always happens.
-2. **grill-me**: if a decision is still open, interview you about it and wait. If nothing is open, carry on.
+2. **grill-me**: if a decision is still open, interview you about it and wait. If nothing is open, carry on. `/k-audit` always does this before it gives you a plan.
 3. **codebase-memory**: find code, its callers and what a change affects through the code graph.
 4. **ponytail**: make the smallest change that fully solves the task.
 
@@ -62,9 +62,10 @@ The usual order:
 
 | Command | What it does |
 |---|---|
-| `/k-audit <issue>` | Finds what is wrong and why, and splits it into tasks. Changes nothing. |
+| `/k-audit <issue>` | Finds what is wrong and why, then grills you about what to do. You get the plan only after you agree. Changes nothing. |
 | `/k-work-start` | Starts the tasks from the last audit. Add a note to change them, such as `skip 2`. |
-| `/k-review-1` | Explains task 1, section by section, with before and after pictures. Goes up to 9. |
+| `/k-review` | The big picture: what was done for every issue. |
+| `/k-review 1` | Explains one issue in detail, section by section, with before and after pictures. Use any number, such as `/k-review 12`. `/k-review-1` to `/k-review-9` are shortcuts. |
 | `/k-next` | Stages one section to look at. Run it again to commit that section and stage the next. |
 | `/k-pr` | Opens the Azure DevOps pull request with the pictures. |
 | `/k-work-complete` | Closes the panes and agents of the run. |
@@ -74,10 +75,10 @@ Useful on their own:
 | Command | What it does |
 |---|---|
 | `/k-work 2 <task> "name 1" <task> "name 2"` | Starts tasks without an audit. Add `--async` to run them at the same time. |
-| `/k-review` | Reviews everything uncommitted. |
+| `/k-review all` | Reviews everything uncommitted, including changes the agents did not make. |
 | `/k-show` | Shows one change as a before and after page. |
 
-Run `/k-work`, `/k-work-start` and the numbered reviews in the same tmux pane. That is the master pane.
+Run `/k-work`, `/k-work-start` and the task reviews in the same tmux pane. That is the master pane.
 
 `/k-next` and `/k-pr` never commit test files. `/k-pr` expects a `develop` branch and `RELEASE-*` branches. If your project works differently, change `k-pr.md` and `k-next.md`.
 

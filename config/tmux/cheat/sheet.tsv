@@ -5,9 +5,10 @@ Agents	Start work	/k-work 2 fix the login bug "login" add a logo "logo"	Two task
 Agents	Start work	/k-work --async 2 …	All tasks at the same time, each in its own copy of the project.
 Agents	Start work	"login@codex"	Ask for Codex on that task. It only gets it if the task is fully independent.
 Agents	Start work	"spare"	A name with no task before it opens an empty pane.
-Agents	Review and commit	/k-review-1 to /k-review-9	Explain one task by section, with before and after pictures. Master pane only.
-Agents	Review and commit	/k-review 10	The same for task 10 and up.
-Agents	Review and commit	/k-review	Everything not committed yet, including files the agents did not make.
+Agents	Review and commit	/k-review 12	Explain one task, by its number. Shows it by section, with before and after pictures. Master pane only.
+Agents	Review and commit	/k-review-1 to /k-review-9	Shortcuts for tasks 1 to 9.
+Agents	Review and commit	/k-review	The big picture: what was done for every issue.
+Agents	Review and commit	/k-review all	Everything not committed yet, including files the agents did not make.
 Agents	Review and commit	/k-next	Stage the next section and explain each file. Running it again commits that section and goes on to the next.
 Agents	Review and commit	/k-show	Before and after page with red boxes. Add a file or feature to pick what it shows.
 Agents	Finish	/k-pr	Commit anything still staged, merge the latest develop, push, and open a DevOps pull request into the newest RELEASE branch. Asks first if develop would add other work to the release.

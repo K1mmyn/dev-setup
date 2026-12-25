@@ -4,7 +4,7 @@ The instructions in `~/.claude/commands` are written for Claude Code and shared 
 
 ## All commands
 
-- The user types `$k-review-1` here instead of `/k-review-1`. Write the names with `$` in your replies.
+- The user types `$k-review 1` here instead of `/k-review 1`. Write the names with `$` in your replies.
 - "Run the `<name>` skill with the Skill tool" means: read `~/.codex/skills/<name>/SKILL.md` and follow it with those arguments.
 - When a command says to follow `~/.claude/k-stack/rules.md`, its "In Codex" part says where each skill is.
 - Ignore `allowed-tools` and the other settings at the top of the files.

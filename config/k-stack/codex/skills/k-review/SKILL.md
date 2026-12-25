@@ -1,6 +1,6 @@
 ---
 name: k-review
-description: Explain finished work section by section (frontend, backend, database) with before and after pictures
+description: The big picture of what was done for every issue, or with a number, one issue in detail with before and after pictures
 ---
 
 1. Read `~/.codex/skills/k-work/codex.md`. It says what is different in Codex.

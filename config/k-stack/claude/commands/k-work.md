@@ -102,7 +102,7 @@ When the working agent reports:
 
 1. Run `~/.local/bin/k-git.sh changed <id>` and `diff <id>`. Trust these over the teammate's own list.
 2. Check that the change does what the task asks, is no bigger than ponytail allows, and touches nothing it should not. Run the tests that cover it, or say why you could not. If something is wrong, send it back to the same agent and wait. The next task does not start until this one is right.
-3. Run `~/.local/bin/k-git.sh record <task number> <id>`. This is what `/k-review-<number>` shows, so do it for every task. For a later fix, take a new snapshot before it and record that too.
+3. Run `~/.local/bin/k-git.sh record <task number> <id>`. This is what `/k-review <number>` shows, so do it for every task. For a later fix, take a new snapshot before it and record that too.
 4. Tell the user in a line or two what was done and which files changed.
 5. Take a new snapshot and send the next agent its handoff: `Start now.`, what each finished task did, the files each one changed and that these are off limits without asking you, and anything they learned that matters for this task.
 
@@ -113,7 +113,7 @@ If a teammate is stuck and needs the user, ask the user. Do not start the next t
 Bring in finished work one teammate at a time, in the order they finish. For each:
 
 1. Run `~/.local/bin/k-git.sh changed <copy>` and `diff <copy>`. If it changed a file that belongs to someone else, settle that with both teammates first. If something is wrong, or bigger than ponytail allows, send it back.
-2. Run `~/.local/bin/k-git.sh pull <copy> <task number>`. This records the changes for `/k-review-<number>` and puts the changes in the project without committing.
+2. Run `~/.local/bin/k-git.sh pull <copy> <task number>`. This records the changes for `/k-review <number>` and puts the changes in the project without committing.
    - If it reports a conflict, nothing was changed. Run `refresh <copy>`, tell the teammate which files to settle and what the other task changed there, and pull again when they report back.
    - If it notes changes outside of pulls, find out whether the user or a teammate made them before you go on.
 3. Run the tests that cover it in the project. If they fail, have the teammate fix it in their copy, then pull again. Do not pull anyone else's work until this passes.
@@ -126,4 +126,4 @@ When everything is in, run `~/.local/bin/k-git.sh remove <copy> ...`, unless an 
 
 Give one short summary: what each task did, the files changed, what was tested, and what was not. Everything is left uncommitted for the user to review. Never commit or push unless the user asks. Leave the agents running until the user runs `/k-work-complete`.
 
-End by telling the user they can run `/k-review-1` (or another task number) here in the master pane, then `/k-next` to look at one section at a time and commit it, `/k-pr` to open the pull request, and `/k-work-complete` to close the panes.
+End by telling the user they can run `/k-review` here in the master pane for the big picture of every issue, then `/k-review 1` (or any other task number) for one in detail, `/k-next` to look at one section at a time and commit it, `/k-pr` to open the pull request, and `/k-work-complete` to close the panes.

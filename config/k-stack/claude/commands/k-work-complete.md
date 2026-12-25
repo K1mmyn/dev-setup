@@ -10,4 +10,4 @@ Close the panes and agents of this `/k-work` run. Keep this master pane and ever
 3. Ask each Claude teammate to shut down, all in one message. Do not wait for more than one reply from each.
 4. Run `~/.local/bin/k-work.sh finish`. It closes only the panes this run made.
 5. Run `~/.local/bin/k-git.sh copies`, and `~/.local/bin/k-git.sh remove <copy> ...` for the ones marked `pulled`. Keep the others and tell the user where they are: `.claude/worktrees/<copy>`.
-6. Say in one or two lines what was closed and what was kept. The changes stay in the project, and `/k-review-<number>`, `/k-next` and `/k-pr` still work here.
+6. Say in one or two lines what was closed and what was kept. The changes stay in the project, and `/k-review <number>`, `/k-next` and `/k-pr` still work here.

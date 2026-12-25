@@ -15,7 +15,7 @@ If the note asks for a change to the staged section, do not commit it. Follow "I
 
 1. Run `~/.local/bin/k-git.sh next`. It stages one section, opens its picture and prints its files.
    - It says a section is staged but not committed: commit it as below, then run `next` again.
-   - No review yet: tell the user to run `/k-review-<number>` or `/k-review` first, and stop.
+   - No review yet: tell the user to run `/k-review <number>` or `/k-review all` first, and stop.
    - It says files also have other unstaged changes: nothing was staged. Say which files and what else is in them, and ask whether to stage those files in full. Only if the user agrees, run `next --whole`.
    - All sections are done: say so, list this review's commits and the files that were not committed, and say that `/k-pr` opens the pull request. Stop.
 
